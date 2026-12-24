@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.studio/
+output/
+playwright-report/
+test-results/
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/

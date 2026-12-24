@@ -1,0 +1,298 @@
+export type Photograph = { alt: string; author: string; license: string; source: string }
+export const photos: Record<string, Photograph> = {
+  isaac: {
+    alt: 'Исаакиевский собор сквозь зимние ветви',
+    author: 'Kora27',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Исаакиевский_собор,_Санкт-Петербург_2H1A0298WI.jpg',
+  },
+  moika: {
+    alt: 'Вечерние огни у Красного моста',
+    author: 'Daddy Vasya',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Красный_мост_вечером.jpg',
+  },
+  palace: {
+    alt: 'Александровская колонна и ёлка на Дворцовой площади',
+    author: 'Andrey Filippov 安德烈',
+    license: 'CC BY 2.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:The_State_Hermitage_Museum,_Saint_Petersburg,_Russia_(38898440661).jpg',
+  },
+  guests: {
+    alt: 'Дом на углу Малой Морской и Гороховой, где находится ресторан',
+    author: 'GAlexandrova',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:108._Санкт-Петербург._Гороховая_улица,_8.jpg',
+  },
+  nevsky: {
+    alt: 'Праздничные огни Невского проспекта',
+    author: 'Ninara',
+    license: 'CC BY 2.0',
+    source:
+      "https://commons.wikimedia.org/wiki/File:New_Year's_eve_in_St._Petersburg,_Russia_(40051554832).jpg",
+  },
+  sever: {
+    alt: 'Пирожные в витрине «Севера»',
+    author: 'Olgvasil',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Витрина_кондитерской_Север_СПб.jpg',
+  },
+  dreamers: {
+    alt: 'Дом на Фонтанке, 11, со стороны воды',
+    author: 'GAlexandrova',
+    license: 'CC BY-SA 4.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:011._St._Petersburg._Embankment_of_the_Fontanka_River,_11.jpg',
+  },
+  hat: {
+    alt: 'Фасад дома на Белинского, 9',
+    author: 'Alandislands',
+    license: 'CC BY-SA 4.0',
+    source:
+      "https://commons.wikimedia.org/wiki/File:Demidoff's_House,_demolished_in_1980s_rebuilt_2005._Belinskogo_9_St.Petersburg,_October_2022._(2).jpg",
+  },
+  teplo: {
+    alt: 'Большая Морская, 45, вход в ресторан со двора',
+    author: 'Книжная пыль',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Особняк_Гагариной_детали_02.jpg',
+  },
+  kolomna: {
+    alt: 'Заснеженный Крюков канал и колокольня Никольского собора',
+    author: 'Lubluosen',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:15.02.2015.Собор_Николо-Богоявленский.jpg',
+  },
+  holland: {
+    alt: 'Зимняя Новая Голландия с высоты',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/new_year_2026_2027/',
+  },
+  world: {
+    alt: 'Кирпичные арки «Дома 12» в Новой Голландии',
+    author: 'Катя Никитина, Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/house-12/',
+  },
+  bek: {
+    alt: 'Внутренний двор «Бутылки», где находится бар',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/new_year_2026_2027/',
+  },
+  market: {
+    alt: 'Звёзды и гирлянды над ёлкой во дворе «Бутылки»',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/new_year_2026_2027/',
+  },
+  rink: {
+    alt: 'Вечерний сеанс в Новой Голландии',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/ice_rink_2026_2027/',
+  },
+  cocoa: {
+    alt: 'Вафли и горячий напиток из киоска Creamo',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/ice_rink_2026_2027/',
+  },
+  kuznia: {
+    alt: 'Чайная комната в «Кузне»',
+    author: 'Kuznyahouse, Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/glen-ballis/',
+  },
+  port: {
+    alt: 'Финский залив с набережной Севкабель Порта',
+    author: 'MBH',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Sevkabel_Port_23.jpg',
+  },
+  pier: {
+    alt: 'Панорама зимнего Севкабель Порта с залива',
+    author: 'Севкабель Порт',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Севкабель_Порт.jpg',
+  },
+  pio: {
+    alt: 'Двор у корпуса НИИ в Севкабель Порту',
+    author: 'MBH',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Sevkabel_Port_30.jpg',
+  },
+  lumo: {
+    alt: 'Вечер у воды в Севкабель Порту, где находится студия',
+    author: 'Priana686',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Sevkabel.jpg',
+  },
+  erarta: {
+    alt: 'Скульптуры перед входом в Эрарту',
+    author: 'Erarta',
+    license: 'CC BY 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Музей_современного_искусства_Эрарта.jpg',
+  },
+  rene: {
+    alt: 'Вечерние окна Дома Зингера, кафе на втором этаже',
+    author: 'Pavlikhin',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Singer_House_in_Saint_Petersburg_at_Night.jpg',
+  },
+  organ: {
+    alt: 'Интерьер базилики Святой Екатерины',
+    author: 'А. Савин, Википедия',
+    license: 'FAL 1.3',
+    source: 'https://commons.wikimedia.org/wiki/File:Spb_Nevsky_StCatherine_Church_asv2019-09.jpg',
+  },
+  canal: {
+    alt: 'Вид от канала Грибоедова на Спас на Крови',
+    author: 'Poudou99',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Saint-Pétersbourg_-_2015-12-12_-_IMG_3052.jpg',
+  },
+  games: {
+    alt: '«Морской бой» в петербургском Музее советских игровых автоматов',
+    author: 'Museum of Soviet Arcade Machines',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:MoSAM_in_St.Petersburg_(sea_battle_left).jpg',
+  },
+  pyshki: {
+    alt: 'Пышки с кофе на Большой Конюшенной',
+    author: 'Igor Zvyaghin',
+    license: 'CC BY-SA 3.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:7_muffins_and_2_coffee_-_the_standard_of_student_time-)_-_panoramio.jpg',
+  },
+  books: {
+    alt: 'Потолок торгового зала Дома книги',
+    author: 'Reshinna',
+    license: 'CC BY-SA 4.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:DSC03274_2015_Санкт-Петербург,_Невский_проспект,_28,_Дом_компании_«Зингер»,_потолок_торгового_зала_Дома_Книги.jpg',
+  },
+  idiot: {
+    alt: 'Зал ресторана «Идиот» на Мойке',
+    author: 'Ninara',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:4Y1A1596_Saint_Petersburg_(34211785424).jpg',
+  },
+  bridge: {
+    alt: 'Дворцовый мост и ростральные колонны',
+    author: 'Ninara',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:IMG_5850_St._Petersburg,_Russia_(28304181169).jpg',
+  },
+  waffle: {
+    alt: 'Горячий трдельник и кофе на острове',
+    author: 'Вика Дунаевская, Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/ice_rink_2026_2027/',
+  },
+  stamp: {
+    alt: 'Исаакиевский собор и праздничные фонари',
+    author: 'Kora27',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Исаакиевский_собор,_Санкт-Петербург_2H1A0337WI.jpg',
+  },
+  lovers: {
+    alt: 'Спас на Крови и фонари над каналом Грибоедова',
+    author: 'Fotoman111',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Saviour_on_the_Blood_at_Night.jpg',
+  },
+  lights: {
+    alt: 'Моравские звёзды в зимних ветвях',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/new_year_2026_2027/',
+  },
+  sky: {
+    alt: 'Никольская колокольня в вечерних сумерках',
+    author: 'Pavel Kirillov',
+    license: 'CC BY-SA 2.0',
+    source: "https://commons.wikimedia.org/wiki/File:Bell_tower_of_Nikol'sky_cathedral_(8715130898).jpg",
+  },
+  letter: {
+    alt: 'Ёлка и купол Исаакия в снегу',
+    author: 'Kora27',
+    license: 'CC BY-SA 4.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Исаакиевский_Собор_в_Санкт-Петербурге_зимой_2H1A0325WI.jpg',
+  },
+  fin: {
+    alt: 'Зимний вечер на мосту Ломоносова',
+    author: 'Kora27',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Мост_Ломоносова_в_Санкт-Петербурге_2H1A0396WI.jpg',
+  },
+  street: {
+    alt: 'Вечерняя прогулка по Невскому',
+    author: 'Alexander Savin',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Night_Nevskiy_Flickr.jpg',
+  },
+  first: {
+    alt: 'Фонари на Исаакиевской площади зимой',
+    author: 'Kora27',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Исаакиевская_площадь_в_Санкт-Петербурге_2H1A0359WI.jpg',
+  },
+  ice: {
+    alt: 'Вид на каток острова Новая Голландия',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/ice_rink_2026_2027/',
+  },
+  dessert: {
+    alt: 'Десерт из архива «Кузни»',
+    author: 'Kuznyahouse, Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/glen-ballis/',
+  },
+  morning: {
+    alt: 'Белое утро у Исаакиевского собора',
+    author: 'Александр Скибицкий',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Зимний_Исаакиевский_собор.jpg',
+  },
+  food: {
+    alt: 'За столиком в ресторане «Идиот»',
+    author: 'Deror_avi',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Russian_Cuisine_IMG_2887.JPG',
+  },
+  paper: {
+    alt: 'Ёлочные игрушки на новогоднем базаре',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/new_year_2026_2027/',
+  },
+  reflection: {
+    alt: 'Зимняя Мойка вечером',
+    author: 'Natalia Semenova',
+    license: 'CC BY 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Река_Мойка_зимой._-_panoramio.jpg',
+  },
+  frost: {
+    alt: 'Каналы вокруг заснеженной Новой Голландии',
+    author: 'Пресс-служба острова Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/new_year_2026_2027/',
+  },
+  walk: {
+    alt: 'Подсвеченные ворота Новой Голландии',
+    author: 'Комова Анастасия',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Новая_Голландия_и_Щелкунчик.jpg',
+  },
+  music: {
+    alt: 'Обеденный зал «Кузни»',
+    author: 'Kuznyahouse, Новая Голландия',
+    license: 'Пресс-архив',
+    source: 'https://www.newhollandsp.ru/information/press/glen-ballis/',
+  },
+}
