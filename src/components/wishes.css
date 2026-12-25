@@ -1,0 +1,279 @@
+.wishBook {
+  margin: 0 0 34px;
+  max-width: 740px;
+  width: 100%;
+}
+.plan .dayStrip {
+  margin-bottom: 24px;
+}
+.plan .wishBook {
+  margin: 0 auto 42px;
+}
+.wishForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 10px 24px;
+  align-items: center;
+}
+.wishHeading,
+.wishInput,
+.wishRows li,
+.wishName,
+.wishTool {
+  display: flex;
+  align-items: center;
+}
+.wishHeading {
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wishHeading label {
+  font:
+    600 26px/1.1 Travel,
+    serif;
+  letter-spacing: -0.03em;
+}
+.wishDate {
+  color: var(--wine);
+  position: relative;
+  max-width: 100%;
+}
+.wishDate select {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  background: transparent;
+  appearance: none;
+  width: auto;
+  color: inherit;
+  padding: 5px 22px 5px 0;
+  border: none;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 4px;
+  min-height: 40px;
+}
+.wishDate svg.lucide {
+  width: 16px;
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.wishInput {
+  width: 100%;
+  min-width: 0;
+  background: #fffcf7;
+  border: 1px solid #d5c7b8;
+  border-radius: 28px;
+  padding: 4px 4px 4px 16px;
+  gap: 10px;
+  box-shadow: 0 3px 8px #2b1f1804;
+}
+.wishInput:focus-within {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px #802e3d12;
+}
+.wishInput > svg {
+  color: var(--wine);
+}
+.wishInput input {
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+  padding: 0;
+  min-height: 44px;
+  scroll-margin-block: 110px;
+}
+.wishInput input::placeholder {
+  opacity: 1;
+  color: #786e67;
+}
+.wishInput .btn {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 9px 16px;
+  gap: 6px;
+  flex: none;
+}
+.wishInput .btn svg {
+  width: 17px;
+}
+.wishForm [role='alert'] {
+  grid-column: 1/-1;
+  color: var(--wine);
+  font-size: 14px;
+}
+.wishRows {
+  padding: 0;
+  margin: 13px 0 0;
+  list-style: none;
+}
+.wishRows li {
+  padding: 10px 0;
+  border-top: 1px dashed #d9c8b7;
+  gap: 3px;
+  animation: appear 0.24s both;
+}
+.wishRows li:last-child {
+  padding-bottom: 0;
+}
+.wishName {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 7px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  min-height: 48px;
+}
+.wishName small {
+  display: block;
+  color: #705f56;
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.wishName svg.lucide {
+  width: 15px;
+  color: var(--wine);
+}
+.wishTool {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--wine);
+  flex: none;
+}
+.wishTool:hover,
+.wishTool:focus-visible {
+  background: #efe3db;
+}
+.wishTool svg {
+  width: 18px;
+}
+.wishSheet {
+  overflow-wrap: anywhere;
+}
+.wishSheet .textlink {
+  margin: 16px auto 0;
+}
+.wishSheet .btn {
+  width: 100%;
+}
+.wishSheet .wishForm {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wishSheet .wishInput {
+  padding-right: 14px;
+}
+.wishSheet .wishDate select {
+  font-size: 16px;
+}
+.wishSheet .eyebrow {
+  padding-right: 38px;
+}
+.wishSheet.share {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wishSheet.share .btn:only-of-type {
+  background: var(--wine);
+  color: #fffaf0;
+}
+.wishSheet .wishHeading label {
+  font-size: 22px;
+}
+.wishSheet .btn {
+  margin-top: 5px;
+}
+.saved .library > p {
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+.saved .wishBook {
+  margin-bottom: 12px;
+}
+.wishSearch {
+  color: var(--wine);
+  overflow-wrap: anywhere;
+}
+.mapList > .wishSearch {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 0;
+}
+.wishSearch small {
+  font-weight: 500;
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wishSearch svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+@media (max-width: 820px) {
+  .plan .dayStrip {
+    margin-bottom: 102px;
+  }
+  .plan .wishBook {
+    padding: 9px 0 19px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+  }
+  .wishForm {
+    display: block;
+  }
+  .wishHeading {
+    margin-bottom: 4px;
+  }
+  .wishHeading label {
+    font-size: 23px;
+  }
+  .wishInput {
+    padding-left: 12px;
+    gap: 7px;
+  }
+  .wishInput .btn {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+  .wishInput input::placeholder {
+    font-size: 14px;
+  }
+  .wishForm [role='alert'] {
+    margin-top: 7px;
+  }
+  .wishSheet .wishForm > .btn {
+    margin-top: 18px;
+  }
+  .saved .library {
+    padding-top: 30px;
+  }
+  .wishRows li {
+    gap: 0;
+  }
+  .wishTool svg.lucide {
+    width: 18px;
+  }
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+  .wishHeading label {
+    font-size: 24px;
+  }
+}
+@media (max-width: 365px) {
+  .wishHeading label {
+    font-size: 20px;
+  }
+  .wishInput .btn svg,
+  .wishInput > svg {
+    display: none;
+  }
+}

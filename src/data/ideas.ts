@@ -14,6 +14,7 @@ const times: Partial<Record<PlaceId, [number, number]>> = {
   hat: [2100, 2300],
   teplo: [1000, 2100],
   kolomna: [1000, 1500],
+  kiss: [1000, 2045],
   holland: [1000, 2040],
   market: [1200, 1950],
   cocoa: [1000, 2045],
@@ -49,6 +50,7 @@ const picks: Record<Day, PlaceId[]> = {
   ],
   27: [
     'teplo',
+    'kiss',
     'kolomna',
     'holland',
     'market',

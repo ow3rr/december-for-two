@@ -64,6 +64,12 @@ export const photos: Record<string, Photograph> = {
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:15.02.2015.Собор_Николо-Богоявленский.jpg',
   },
+  kiss: {
+    alt: 'Поцелуев мост над замёрзшей Мойкой и купол Исаакия',
+    author: 'В. В. Медейко',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:PoceluevMost_29613.jpg',
+  },
   holland: {
     alt: 'Зимняя Новая Голландия с высоты',
     author: 'Пресс-служба острова Новая Голландия',

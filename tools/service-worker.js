@@ -2,7 +2,7 @@ const prefix='december-for-two-'
 const version=prefix+'__REV__'
 const files=['__FILES__']
 self.addEventListener('install',event=>event.waitUntil(
- caches.open(version).then(cache=>cache.addAll(files.map(path=>new Request(path,{cache:'reload'}))))
+ caches.open(version).then(cache=>cache.addAll(files.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())
 ))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key)

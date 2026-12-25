@@ -30,6 +30,17 @@ import { photos } from './data/photographs'
 import { moods, notes, checklist, closing, type Mood } from './data/words'
 import { suggestions } from './data/ideas'
 import Clock from './components/Clock'
+import { WishBook, WishSheet, type WishAction } from './components/Wishes'
+import {
+  parseWish,
+  readWishes,
+  sameWish,
+  matchPlace,
+  wishAddress,
+  cleanTitle,
+  wishLimit,
+  type Wish,
+} from './data/wishes'
 import { Invitation } from './components/Invitation'
 import { Pic, Star, Stamp, InkHeart, Burst, Snow } from './components/Art'
 const CityMap = lazy(() => import('./components/Map'))
@@ -163,8 +174,9 @@ function Credits() {
       <div className="caps">Об открытке</div>
       <h2>За кадром</h2>
       <p>
-        Планы, отметки и сердечки хранятся в этом браузере. На другом устройстве можно открыть ссылку с
-        выбранными сценариями. Изменения между телефонами автоматически не передаются.
+        Планы, отметки, свои места и сердечки хранятся в этом браузере. Отправить одно место можно стрелкой
+        рядом с ним в «Хочу». Ссылка на планы передаёт только выбранные сценарии. Изменения между телефонами
+        автоматически не передаются.
       </p>
       <p>
         Чтобы держать путеводитель под рукой на iPhone, открой его в Safari, нажми «Поделиться» и «На экран
@@ -245,13 +257,18 @@ function End({ back }: { back: () => void }) {
 }
 export default function App() {
   const incoming = parse(location.hash)
+  const [invited] = useState(() => parseWish(location.hash))
+  const [wishes, setWishes] = useState(() => readWishes(read('wishes', [])))
+  const [wishAction, setWishAction] = useState<WishAction | null>(
+    invited ? { mode: 'receive', item: invited } : null,
+  )
   const [seen, setSeen] = useState(read('opened', false) || !!incoming)
-  const [welcome, setWelcome] = useState(!seen)
+  const [welcome, setWelcome] = useState(!seen && !invited)
   const [day, setDay] = useState<Day>(
     incoming?.date ?? dates[phase(Date.now())] ?? dates.find((d) => d === read<Day>('day', 26)) ?? 26,
   )
   const [choices, setChoices] = useState<Choices>(() => incoming?.choices ?? normalize(read('choices', {})))
-  const [tab, setTab] = useState<Tab>('plan')
+  const [tab, setTab] = useState<Tab>(invited ? 'saved' : 'plan')
   const [favs, setFavs] = useState<PlaceId[]>(() =>
     read<PlaceId[]>('hearts', []).filter((id) => Object.hasOwn(byId, id)),
   )
@@ -278,6 +295,7 @@ export default function App() {
   function close() {
     clearTimeout(timer.current)
     show(null)
+    setWishAction(null)
     setReason('')
   }
   useEffect(() => {
@@ -294,7 +312,18 @@ export default function App() {
       if (p !== oldPhase.current && dates[p]) setDay(dates[p])
       oldPhase.current = p
     }
+    function updateWishes(e: StorageEvent) {
+      if (e.key === prefix + 'wishes') setWishes(readWishes(read('wishes', [])))
+    }
     function link() {
+      const item = parseWish(location.hash)
+      if (item) {
+        history.replaceState(null, '', location.pathname + location.search)
+        setWelcome(false)
+        go('saved')
+        setWishAction({ mode: 'receive', item })
+        return
+      }
       const v = parse(location.hash)
       if (!v) return
       setShared(true)
@@ -304,17 +333,20 @@ export default function App() {
       go('plan')
     }
     const int = setInterval(update, 15000)
+    addEventListener('storage', updateWishes)
     addEventListener('focus', update)
     addEventListener('hashchange', link)
     return () => {
       clearInterval(int)
+      removeEventListener('storage', updateWishes)
       removeEventListener('focus', update)
       removeEventListener('hashchange', link)
     }
   }, [])
   useEffect(() => {
     save('day', day)
-    if (parse(location.hash)) history.replaceState(null, '', location.pathname + location.search)
+    if (parse(location.hash) || parseWish(location.hash))
+      history.replaceState(null, '', location.pathname + location.search)
   }, [choices, day])
   useEffect(() => {
     if (welcome || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -353,6 +385,33 @@ export default function App() {
     setDay(date)
     go('plan')
   }
+  function storePlaces(next: Wish[], message: string) {
+    save('opened', true)
+    setWishes(next)
+    const stored = save('wishes', next)
+    if (!stored) warn(true)
+    close()
+    tell(stored ? message : 'Место сохранено только до перезагрузки')
+  }
+  function saveWish(item: Wish, previous?: Wish) {
+    const next = previous ? wishes.map((w) => (sameWish(w, previous) ? item : w)) : [item, ...wishes]
+    storePlaces(
+      next,
+      (previous ? 'Изменено' : 'Добавлено в «Хочу»') + (item.day ? ' · ' + item.day + ' дек.' : ''),
+    )
+  }
+  function wishBook(date?: Day) {
+    return (
+      <WishBook
+        key={date ?? 'all'}
+        date={date}
+        items={wishes}
+        openPlace={show}
+        manage={setWishAction}
+        saveWish={saveWish}
+      />
+    )
+  }
   function menu() {
     return (
       <nav aria-label="Разделы">
@@ -360,7 +419,7 @@ export default function App() {
           <button key={key} aria-current={tab === key ? 'page' : undefined} onClick={() => go(key)}>
             <Icon />
             {title}
-            {key === 'saved' && favs.length > 0 && <i />}
+            {key === 'saved' && (favs.length > 0 || wishes.length > 0) && <i />}
           </button>
         ))}
       </nav>
@@ -422,7 +481,13 @@ export default function App() {
       .find((p) => p.date === d)!
       .routes.filter((r) => all || r.id === choices[d])
       .flatMap((r) => r.places.flatMap((s) => (s.place ? [s.place] : [])))
-  const mapIds = [...new Set(showDays.flatMap((d) => idsFor(d)))]
+  const mapWishes = wishes.filter((w) => !mapDay || !w.day || w.day === mapDay)
+  const knownWishes = mapWishes.flatMap((w) => {
+    const p = matchPlace(w.title)
+    return p ? [p.id] : []
+  })
+  const otherWishes = cat ? [] : mapWishes.filter((w) => !matchPlace(w.title))
+  const mapIds = [...new Set([...showDays.flatMap((d) => idsFor(d)), ...knownWishes])]
   const shown = (tab === 'map' && scope === 'plan' ? mapIds.map((id) => byId[id]) : places).filter(
     (p) =>
       (!cat || p.categories.includes(cat)) &&
@@ -432,6 +497,7 @@ export default function App() {
           .toLowerCase()
           .includes(query.toLowerCase().trim())) &&
       (tab !== 'map' ||
+        knownWishes.includes(p.id) ||
         ((scope !== 'saved' || favs.includes(p.id)) && (!mapDay || idsFor(mapDay, true).includes(p.id)))),
   )
   const liked = favs.map((id) => byId[id])
@@ -529,6 +595,7 @@ export default function App() {
               </button>
             ))}
           </div>
+          {wishBook(day)}
           {shared && (
             <p className="banner">Маршрут из ссылки открыт. Можно выбрать другой план на любой день.</p>
           )}
@@ -641,11 +708,17 @@ export default function App() {
     return (
       <section className="wrap library">
         <div className="eyebrow">
-          {saved ? 'Моё избранное' : 'По всему городу'} · {list.length}
+          {saved ? 'Моё избранное' : 'По всему городу'} · {list.length + (saved ? wishes.length : 0)}
         </div>
         <h1>{saved ? heartTitle : 'А если захочется чего-то ещё?'}</h1>
         {saved ? (
-          <p>Сердечки сохраняются только в этом браузере.</p>
+          <>
+            <p>
+              Свои места и сердечки хранятся на этом устройстве. Чтобы отправить место, нажми на стрелку рядом
+              с ним.
+            </p>
+            {wishBook()}
+          </>
         ) : (
           <div className="filters">
             <label>
@@ -660,7 +733,7 @@ export default function App() {
             {picker()}
           </div>
         )}
-        {list.length ? (
+        {list.length || (saved && wishes.length > 0) ? (
           <>
             <button
               className="textlink"
@@ -675,7 +748,7 @@ export default function App() {
               <MapIcon />
               Показать на карте
             </button>
-            <div className="cards">{list.map((p) => card(p.id))}</div>
+            {!!list.length && <div className="cards">{list.map((p) => card(p.id))}</div>}
           </>
         ) : (
           <div className="empty">
@@ -684,6 +757,14 @@ export default function App() {
             <p>
               {saved ? 'Нажми на сердечко у места, куда хочется пойти вместе.' : 'Попробуем другое название?'}
             </p>
+            {!saved && cleanTitle(query) && query.length <= wishLimit && (
+              <button
+                className="textlink"
+                onClick={() => setWishAction({ mode: 'receive', item: { title: cleanTitle(query), day: 0 } })}
+              >
+                Добавить своё место в «Хочу»
+              </button>
+            )}
             <button className="btn" onClick={() => go('places')}>
               {saved ? 'Выбрать места' : 'Сбросить фильтры'}
             </button>
@@ -722,7 +803,19 @@ export default function App() {
             <CityMap items={shown} open={show} />
           </Suspense>
           <div className="mapList">
-            {shown.length === 0 && (
+            {otherWishes.map((w) => (
+              <a
+                key={w.day + ':' + w.title}
+                href={wishAddress(w.title)}
+                className="wishSearch"
+                rel="noreferrer"
+                target="_blank"
+              >
+                {w.title} <ArrowUpRight />
+                <small>{w.day ? w.day + ' декабря' : 'Без даты'} · Открыть в картах</small>
+              </a>
+            ))}
+            {shown.length === 0 && !otherWishes.length && (
               <div className="empty">
                 <p>По этим фильтрам мест нет.</p>
                 <button
@@ -883,8 +976,8 @@ export default function App() {
           </div>
         ))}
         <p>
-          Ссылка откроет эти четыре сценария. Если поменяем планы, отправим новую ссылку. Сердечки и отметки
-          останутся здесь.
+          Ссылка откроет эти четыре сценария. Если поменяем планы, отправим новую ссылку. Свои места, сердечки
+          и отметки останутся здесь.
         </p>
         <input aria-label="Ссылка на маршрут" value={url} readOnly onFocus={(e) => e.target.select()} />
         <button className="btn" onClick={copyUrl}>
@@ -951,6 +1044,22 @@ export default function App() {
         <span>✦</span>
         <button onClick={() => show('credits')}>О сайте и фотографиях</button>
       </footer>
+      {wishAction && (
+        <Modal close={close}>
+          <WishSheet
+            action={wishAction}
+            items={wishes}
+            saveWish={saveWish}
+            remove={(item) =>
+              storePlaces(
+                wishes.filter((w) => !sameWish(w, item)),
+                'Место удалено',
+              )
+            }
+            close={close}
+          />
+        </Modal>
+      )}
       {modal && (
         <Modal key={modal} close={close}>
           {modal === 'share' ? (

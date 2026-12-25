@@ -14,6 +14,7 @@ export const sites = {
   hat: 'https://hatgroup.ru/2012/05/the-hat-bar/',
   teplo: 'https://teplo.family/',
   kolomna: bridges + 'pikalov',
+  kiss: bridges + 'poceluev',
   holland,
   world: 'https://zifergauz.ru/',
   bek: 'https://bekitzer.ru/bekicer-na-novoj-gollandii/',
